@@ -17,12 +17,15 @@ import kotlin.math.ceil
  * Instellingenscherm (voor de ouder, bereikbaar vanuit MainActivity): status van pincode en service,
  * snelkoppelingen naar de juiste Android-instellingen, en het instellen of wijzigen van de pincode
  * en standaardduur.
- * Wijzigen kan alleen met de huidige pincode.
+ * Wijzigen kan alleen met de huidige pincode. Hier zet de ouder ook de verwijderbeveiliging
+ * (apparaatbeheerder) aan, en verwijdert hij de app (na de pincode).
  */
 class SettingsActivity : Activity() {
 
     private lateinit var statusPin: TextView
     private lateinit var statusService: TextView
+    private lateinit var statusAdmin: TextView
+    private lateinit var enableAdminButton: Button
     private lateinit var sectionTitle: TextView
     private lateinit var currentPinInput: EditText
     private lateinit var newPinInput: EditText
@@ -40,6 +43,8 @@ class SettingsActivity : Activity() {
 
         statusPin = findViewById(R.id.status_pin)
         statusService = findViewById(R.id.status_service)
+        statusAdmin = findViewById(R.id.status_admin)
+        enableAdminButton = findViewById(R.id.enable_admin_button)
         sectionTitle = findViewById(R.id.section_title)
         currentPinInput = findViewById(R.id.current_pin_input)
         newPinInput = findViewById(R.id.new_pin_input)
@@ -58,6 +63,8 @@ class SettingsActivity : Activity() {
                 Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
             )
         }
+        enableAdminButton.setOnClickListener { startActivity(AdminReceiver.activationIntent(this)) }
+        findViewById<Button>(R.id.uninstall_button).setOnClickListener { uninstall() }
         saveButton.setOnClickListener { save() }
         findViewById<Button>(R.id.back_button).setOnClickListener { finish() }
     }
@@ -81,8 +88,26 @@ class SettingsActivity : Activity() {
         statusPin.setTextColor(if (pinSet) OK_COLOR else WARN_COLOR)
         statusService.setTextColor(if (serviceOn) OK_COLOR else WARN_COLOR)
 
+        val adminOn = AdminReceiver.isActive(this)
+        statusAdmin.setText(if (adminOn) R.string.setup_status_admin_on else R.string.setup_status_admin_off)
+        statusAdmin.setTextColor(if (adminOn) OK_COLOR else WARN_COLOR)
+        enableAdminButton.visibility = if (adminOn) Button.GONE else Button.VISIBLE
+
         sectionTitle.setText(if (pinSet) R.string.setup_section_change else R.string.setup_section_set)
         currentPinInput.visibility = if (pinSet) TextView.VISIBLE else TextView.GONE
+    }
+
+    /** Verwijderen kan alleen met de pincode (tenzij er geen is, of de instellingen al open zijn). */
+    private fun uninstall() {
+        if (!PinStore.isSet(this) || UnlockState.settings.isUnlocked(this)) {
+            AdminReceiver.uninstallApp(this)
+            return
+        }
+        startActivity(
+            Intent(this, BlockActivity::class.java)
+                .putExtra(BlockActivity.EXTRA_MODE, BlockActivity.MODE_SETTINGS)
+                .putExtra(BlockActivity.EXTRA_UNINSTALL, true)
+        )
     }
 
     private fun isServiceEnabled(): Boolean {

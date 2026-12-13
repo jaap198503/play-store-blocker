@@ -15,7 +15,7 @@
     <string name="block_wrong_pin">Incorrect PIN code</string>
     <string name="block_locked_out">Too many attempts. Wait %1$d seconds.</string>
 
-    <string name="setup_intro">Set a PIN, then turn on the service under Accessibility. After that the Play Store stays closed unless a parent enters the PIN.</string>
+    <string name="setup_intro">Set a PIN, turn on the service under Accessibility and turn on uninstall protection. After that the Play Store stays closed unless a parent enters the PIN, and only a parent can turn this app off or remove it.</string>
     <string name="setup_status_pin_set">PIN: set</string>
     <string name="setup_status_pin_missing">PIN: not set yet</string>
     <string name="setup_status_service_on">Blocking service: on</string>
@@ -39,4 +39,15 @@
     <string name="main_settings">Settings</string>
     <string name="main_no_pin">Set a PIN first under Settings</string>
     <string name="settings_title">Settings</string>
+
+    <string name="setup_status_admin_on">Uninstall protection: on</string>
+    <string name="setup_status_admin_off">Uninstall protection: off</string>
+    <string name="setup_enable_admin">Turn on uninstall protection</string>
+    <string name="setup_uninstall">Remove this app</string>
+    <string name="admin_explanation">Prevents this app from being removed without the parent\'s PIN.</string>
+    <string name="admin_disable_warning">Without this protection the app can be removed and the Play Store is no longer locked.</string>
+    <string name="protect_title">Protected settings</string>
+    <string name="protect_subtitle">Only a parent can change this. Enter the PIN to open these settings for %1$d minutes.</string>
+    <string name="uninstall_title">Remove app</string>
+    <string name="uninstall_subtitle">Enter the PIN to remove this app.</string>
 </resources>

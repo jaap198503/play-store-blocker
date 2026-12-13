@@ -6,7 +6,7 @@ Une application Android qui **bloque toujours** le Google Play Store sur la tabl
 
 Conçue pour une Samsung Galaxy Tab A9 avec un compte enfant Google Family Link. Family Link ne peut pas bloquer le Play Store lui-même, c'est donc cette application qui s'en charge.
 
-> Il s'agit d'**une mesure dissuasive, pas d'une sécurité absolue**. Un adolescent débrouillard peut désactiver le service ou désinstaller l'application. Voir [Limitations](#limitations).
+> Il s'agit d'**une mesure dissuasive, pas d'une sécurité absolue**. L'application se protège contre la désactivation et la désinstallation, mais quelqu'un qui s'acharne (mode sécurisé, ordinateur avec adb, réinitialisation d'usine) peut encore la contourner. Voir [Limitations](#limitations).
 
 ## Téléchargement
 
@@ -22,20 +22,22 @@ Get-FileHash .\play-store-lock.apk -Algorithm SHA256
 
 Fais-le en tant que parent, sur la tablette de l'enfant. Aucun ordinateur n'est nécessaire. (Tu préfères un ordinateur ? Voir [Installation par USB](#installation-par-usb-adb).)
 
-1. **Désactive Auto Blocker.** Va dans Paramètres > Sécurité et confidentialité > Auto Blocker et désactive-le. Il bloque les installations venant de l'extérieur du Play Store. (Tu le réactiveras à l'étape 7.)
+1. **Désactive Auto Blocker.** Va dans Paramètres > Sécurité et confidentialité > Auto Blocker et désactive-le. Il bloque les installations venant de l'extérieur du Play Store. (Tu le réactiveras à l'étape 8.)
 2. **Télécharge et installe l'APK.** Ouvre le lien de téléchargement ci-dessus dans le navigateur de la tablette. Ouvre le fichier téléchargé. Si on te le demande, autorise le navigateur à **installer des applications inconnues** et touche **Installer**. Si Play Protect signale un développeur inconnu, choisis **Plus de détails > Installer quand même**.
 3. **Définis le code PIN.** Ouvre l'application **Verrou Play Store** (icône de cadenas). La première fois, tu arrives automatiquement dans **Paramètres**. Choisis un code PIN de 4 à 12 chiffres, répète-le, modifie éventuellement le nombre de minutes par défaut et touche **Enregistrer**. Rien n'est bloqué tant qu'aucun code PIN n'est défini.
-4. **Active le service d'accessibilité.** Dans l'application, touche **Ouvrir les paramètres d'accessibilité**. Va dans Applications installées > **Verrou Play Store** et active le service. Confirme l'avertissement.
+4. **Active le service d'accessibilité.** Dans l'application, touche **Ouvrir les paramètres d'accessibilité**. Va dans Applications installées > **Verrou Play Store** et active le service. Confirme l'avertissement. Dès que le service est activé, il protège ses propres paramètres : l'écran **Paramètres protégés** apparaît aussitôt. Saisis le code PIN ; tu as ensuite 5 minutes pour ces paramètres.
    - Grisé, ou message **Paramètre restreint** ? Va dans Paramètres > Applications > **Verrou Play Store**, touche ⋮ en haut à droite et choisis **Autoriser les paramètres restreints**. Réessaie ensuite. (Cela apparaît parce que l'application provient de l'extérieur du Play Store.)
-5. **Mets la batterie sur sans restriction.** Dans l'application, touche **Paramètres de l'appli**, ouvre Batterie et choisis **Sans restriction**. Sinon Samsung arrête le service au bout d'un moment. En option : ajoute l'application dans Paramètres > Batterie > Limites d'utilisation en arrière-plan > Applications jamais en veille.
-6. **Teste.**
+5. **Mets la batterie sur sans restriction.** Dans l'application, touche **Paramètres de l'appli**, ouvre Batterie et choisis **Sans restriction**. Sinon Samsung arrête le service au bout d'un moment. En option : ajoute l'application dans Paramètres > Batterie > Limites d'utilisation en arrière-plan > Applications jamais en veille. Ici aussi, l'application demande d'abord le code PIN si les 5 minutes sont écoulées.
+6. **Active la protection contre la désinstallation.** Dans l'application, touche **Activer la protection contre la désinstallation**, puis **Activer**. L'application devient alors administrateur de l'appareil : tant que c'est activé, Android refuse de la désinstaller, et l'écran où on le désactive demande le code PIN. L'application affiche ensuite « Protection contre la désinstallation : activée ».
+7. **Teste.**
    1. Ouvre le **Play Store**. Tu reviens directement à l'écran d'accueil et l'écran « Le Play Store est fermé » apparaît.
    2. Saisis un code PIN erroné et touche **Ouvrir**. Tu vois « Code PIN incorrect ».
    3. Vérifie le champ **Nombre de minutes** (10 par défaut). Prends 1 ou 2 pour un test rapide.
    4. Saisis le bon code PIN. Le Play Store s'ouvre.
    5. Après le nombre de minutes choisi, il doit se fermer tout seul et l'écran du code PIN doit réapparaître.
    6. En option : saisis 5 fois un code PIN erroné. Tu obtiens « Trop de tentatives. Patiente 30 secondes. »
-7. **Terminer.** Réactive Auto Blocker. Après un redémarrage de la tablette, vérifie dans l'application que le code PIN et le service sont toujours indiqués comme activés.
+   7. Ouvre Paramètres > Applications > **Verrou Play Store**. L'écran **Paramètres protégés** apparaît. Il en va de même dans Accessibilité > Applications installées et dans Applis d'administration de l'appareil.
+8. **Terminer.** Réactive Auto Blocker. Après un redémarrage de la tablette, vérifie dans l'application que le code PIN et le service sont toujours indiqués comme activés. Si tu as activé les options pour les développeurs ou le débogage USB, désactive-les.
 
 ### Comment un enfant demande du temps
 
@@ -44,6 +46,18 @@ L'enfant ouvre le Play Store et voit l'écran du code PIN. Il demande un certain
 ### Modifier le code PIN ou les minutes par défaut
 
 Ouvre l'application et touche **Paramètres**. Elle y demande le code PIN actuel : seul le parent peut donc modifier quelque chose. Saisis deux fois un nouveau code PIN pour le changer, ou laisse le nouveau code PIN vide pour ne modifier que le nombre de minutes par défaut.
+
+### Désactiver ou supprimer l'application
+
+Ce n'est possible qu'avec le code PIN.
+
+1. Ouvre l'application **Verrou Play Store**, touche **Paramètres** puis, en bas, **Supprimer cette appli**.
+2. Saisis le code PIN. L'application désactive elle-même la protection contre la désinstallation et ouvre la demande de désinstallation d'Android.
+3. Touche **OK** (ou **Désinstaller**). L'application est supprimée et le Play Store est de nouveau ouvert normalement.
+
+C'est aussi possible via les Paramètres : Paramètres > Sécurité et confidentialité > Autres paramètres de sécurité > Applis d'administration de l'appareil. Saisis le code PIN, désactive **Verrou Play Store**, puis désinstalle l'application dans Paramètres > Applications. Pour désactiver seulement le blocage un moment, passe par Accessibilité > Applications installées (aussi après le code PIN).
+
+Code PIN oublié ? Démarre la tablette en **mode sécurisé** (dans le menu d'arrêt, maintiens **Éteindre** appuyé). Le service n'y tourne pas, tu peux donc désactiver la protection et supprimer l'application comme ci-dessus. Cela n'a pas été testé avec un compte enfant Family Link.
 
 ## Installation par USB (adb)
 
@@ -61,7 +75,7 @@ Une alternative à l'installation directement sur la tablette, utile pour plusie
    ```powershell
    adb install -r .\play-store-lock.apk
    ```
-6. Poursuis avec les étapes 3 à 7 ci-dessus (définir le code PIN, activer le service, batterie, tester, terminer). Désactive ensuite le débogage USB.
+6. Poursuis avec les étapes 3 à 8 ci-dessus (définir le code PIN, activer le service, batterie, protection contre la désinstallation, tester, terminer). Désactive ensuite le débogage USB.
 
 Les chemins de menu de ce README concernent Samsung One UI. Les noms peuvent légèrement varier selon la version et la langue de la tablette.
 
@@ -71,6 +85,9 @@ Les chemins de menu de ce README concernent Samsung One UI. Les noms peuvent lé
 - Bon code PIN : le Play Store démarre et la fenêtre de déverrouillage dure le nombre de minutes saisi (1 à 180). La fenêtre utilise `SystemClock.elapsedRealtime()` plus le compteur de démarrages ; changer l'heure ou redémarrer ne la prolonge donc pas.
 - À la fin de la fenêtre, le service vérifie ce qui est au premier plan et ferme le Play Store si nécessaire.
 - Après 5 tentatives erronées, un délai d'attente s'applique et double à chaque fois (30 s jusqu'à 10 min maximum).
+- Le service se protège aussi lui-même. Quand les Paramètres (ou Maintenance de l'appareil, Bien-être numérique, la recherche des Paramètres ou la demande de désinstallation) affichent un écran avec le nom de cette application, la tablette revient à l'écran d'accueil et l'application demande le code PIN. Ainsi un enfant ne peut ni désactiver le service, ni forcer l'arrêt de l'application, ni la mettre en veille, ni la désinstaller. Après le code PIN, ces écrans restent accessibles 5 minutes ; cette fenêtre est indépendante de celle du Play Store.
+- La liste des applis d'administration de l'appareil cache ses lignes aux services d'accessibilité. L'application reconnaît donc cet écran à son titre, qu'elle lit dans les textes des Paramètres eux-mêmes (dans la langue de la tablette).
+- L'application est administrateur de l'appareil sans aucune règle. Tant que c'est activé, Android refuse de la désinstaller, même via adb (`DELETE_FAILED_DEVICE_POLICY_MANAGER`). La suppression via l'application désactive d'abord l'administrateur.
 - Le code PIN se définit sur l'appareil et n'est stocké nulle part de façon lisible : seulement un hachage PBKDF2 salé (SHA-256, 120 000 itérations) dans le stockage privé de l'application. L'APK lui-même ne contient aucun code PIN.
 - Tant qu'aucun code PIN n'est défini, rien n'est bloqué (personne ne pourrait déverrouiller).
 - L'application suit automatiquement la langue de la tablette. La langue par défaut est l'anglais. Traductions : néerlandais, allemand, français et espagnol.
@@ -80,13 +97,14 @@ Les chemins de menu de ce README concernent Samsung One UI. Les noms peuvent lé
 ```
 app/src/main/java/nl/playstoreblocker/
   MainActivity.kt                  écran principal : accès temporaire (PIN + minutes)
-  SettingsActivity.kt              paramètres : état, définir/modifier le code PIN
-  BlockerAccessibilityService.kt   bloque et surveille la fenêtre de déverrouillage
-  BlockActivity.kt                 écran du code PIN
+  SettingsActivity.kt              paramètres : état, code PIN, protection, supprimer l'appli
+  BlockerAccessibilityService.kt   bloque le Play Store et protège ses propres paramètres
+  BlockActivity.kt                 écran du code PIN (Play Store ou paramètres protégés)
+  AdminReceiver.kt                 administrateur de l'appareil : bloque la désinstallation ; suppression après le PIN
   PinStore.kt                      hachage PBKDF2 salé et minutes par défaut (sur l'appareil)
-  UnlockState.kt                   fenêtre de déverrouillage (elapsedRealtime + compteur de démarrages)
+  UnlockState.kt                   fenêtres de déverrouillage Play Store et paramètres (elapsedRealtime + compteur de démarrages)
   PinAttempts.kt                   délai d'attente après des tentatives erronées
-  Config.kt                        paquets bloqués, limites
+  Config.kt                        paquets bloqués, applis système protégées, limites
 tools/env.ps1                      place JDK, SDK, adb et Gradle dans ta session PowerShell
 local.properties                   local, PAS dans git : chemin du SDK Android
 keystore.properties                local, PAS dans git : clé de signature de la version release
@@ -119,7 +137,7 @@ Version debug, installée directement sur les tablettes branchées :
 .\gradlew.bat installDebug
 ```
 
-> **Remarque :** sur l'ordinateur de développement d'origine, Gradle ne fonctionnait pas depuis le shell propre de Claude Code (les sélecteurs Java échouaient avec « Unable to establish loopback connection »), mais fonctionnait dans une fenêtre PowerShell ou Terminal normale. Si tu rencontres cette erreur, compile dans une fenêtre de terminal normale.
+> **Remarque :** si Gradle échoue avec « Unable to establish loopback connection », Java ne peut pas créer de socket Unix dans le dossier temporaire (c'est arrivé dans le shell de Claude Code). Crée un dossier court, par exemple `C:\gradle-tmp`, et avant de compiler définis `$env:JAVA_TOOL_OPTIONS='-Djdk.net.unixdomain.tmpdir=C:\gradle-tmp'`. Une fenêtre PowerShell normale fonctionne généralement sans cela.
 
 Consulter les journaux (tag `PSBlocker`) :
 
@@ -156,8 +174,9 @@ Tous les textes se trouvent dans `app/src/main/res/values/strings.xml` (anglais,
 
 ## Limitations
 
-- **Le service peut être désactivé.** Un enfant peut ouvrir Paramètres > Accessibilité et désactiver le service, forcer l'arrêt de l'application (Android désactive alors aussi le service), ou désinstaller l'application. Il n'a pas été testé si Family Link l'en empêche.
-- **Pas de Device Admin.** La désinstallation n'est donc pas rendue plus difficile.
+- **Quelqu'un qui s'acharne peut encore la contourner.** L'application protège les écrans des Paramètres où l'on la désactive, l'arrête ou la désinstalle. Mais en **mode sécurisé** aucune application téléchargée ne tourne, donc ce service non plus. Avec un ordinateur et **adb** (si le débogage USB est activé), on peut désactiver le service. Et une **réinitialisation d'usine** efface tout. Il n'a pas été testé si Family Link bloque le mode sécurisé et la réinitialisation pour un compte enfant. Désactive le débogage USB après l'installation.
+- **Reconnaissance par le nom.** L'application reconnaît les écrans protégés à son nom affiché à l'écran, et la liste des applis d'administration à son titre. Un écran système qui n'affiche pas le nom, ou les Paramètres d'un autre fabricant avec d'autres noms de paquets, ne sont pas protégés. Conçu et testé pour Samsung One UI.
+- **Le parent voit aussi l'écran du code PIN**, par exemple dans Paramètres > Applications dès que l'application apparaît, ou en cherchant son nom dans les Paramètres.
 - Le **Galaxy Store** (`com.sec.android.app.samsungapps`) est une deuxième voie pour installer des applications et n'est **pas** bloqué. Ajoute-le à `BLOCKED_PACKAGES` dans `Config.kt` si tu le souhaites.
 - Un code PIN numérique court peut être deviné par force brute par quiconque peut lire le stockage privé de l'application (possible uniquement sur un appareil rooté). Utilise un code PIN plus long si cela compte pour toi.
-- **Testé jusqu'ici** sur une Samsung Galaxy Tab A9 (Android 16) : blocage, saisie d'un bon et d'un mauvais code PIN, ouverture du Play Store, nouvelle fermeture à la fin de la fenêtre, délai d'attente après 5 tentatives erronées, modification du code PIN et des minutes par défaut, les cinq langues et un redémarrage de la tablette (le service se reconnecte seul et le Play Store est de nouveau fermé). Non testé : le premier démarrage sans code PIN, et si Family Link empêche un enfant de désactiver le service.
+- **Testé jusqu'ici** sur une Samsung Galaxy Tab A9 (Android 16) : blocage, saisie d'un bon et d'un mauvais code PIN, ouverture du Play Store, nouvelle fermeture à la fin de la fenêtre, délai d'attente après 5 tentatives erronées, modification du code PIN et des minutes par défaut, les cinq langues et un redémarrage de la tablette (le service se reconnecte seul et le Play Store est de nouveau fermé). Testé en plus dans la version 1.1.0 : le premier démarrage sans code PIN, l'activation de la protection depuis l'application, l'écran du code PIN dans les infos de l'appli, Accessibilité > Applications installées, Applis d'administration de l'appareil, la recherche des Paramètres et la demande de désinstallation, l'écran d'accueil des Paramètres reste ouvert, `adb uninstall` est refusé tant que la protection est activée, les paramètres restent ouverts après le code PIN, le déverrouillage du Play Store fonctionne toujours, et la suppression via l'application. Non testé : le mode sécurisé, la réinitialisation d'usine, Maintenance de l'appareil et Bien-être numérique, et ce que Family Link en bloque.

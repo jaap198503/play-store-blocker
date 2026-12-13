@@ -43,6 +43,14 @@
             android:textSize="18sp"
             android:textStyle="bold" />
 
+        <TextView
+            android:id="@+id/status_admin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
         <Button
             android:id="@+id/open_accessibility_button"
             android:layout_width="300dp"
@@ -58,6 +66,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/setup_open_app_settings" />
+
+        <Button
+            android:id="@+id/enable_admin_button"
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/setup_enable_admin"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/section_title"
@@ -144,6 +160,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/setup_save" />
+
+        <Button
+            android:id="@+id/uninstall_button"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp"
+            android:text="@string/setup_uninstall" />
 
         <Button
             android:id="@+id/back_button"

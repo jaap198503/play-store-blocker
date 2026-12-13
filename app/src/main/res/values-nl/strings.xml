@@ -14,7 +14,7 @@
     <string name="block_wrong_pin">Onjuiste pincode</string>
     <string name="block_locked_out">Te vaak geprobeerd. Wacht %1$d seconden.</string>
 
-    <string name="setup_intro">Stel een pincode in en zet daarna de service aan onder Toegankelijkheid. Daarna blijft de Play Store dicht, tenzij een ouder de pincode invoert.</string>
+    <string name="setup_intro">Stel een pincode in, zet de service aan onder Toegankelijkheid en zet de verwijderbeveiliging aan. Daarna blijft de Play Store dicht, tenzij een ouder de pincode invoert, en kan alleen een ouder deze app uitzetten of verwijderen.</string>
     <string name="setup_status_pin_set">Pincode: ingesteld</string>
     <string name="setup_status_pin_missing">Pincode: nog niet ingesteld</string>
     <string name="setup_status_service_on">Blokkadeservice: aan</string>
@@ -38,4 +38,15 @@
     <string name="main_settings">Instellingen</string>
     <string name="main_no_pin">Stel eerst een pincode in bij Instellingen</string>
     <string name="settings_title">Instellingen</string>
+
+    <string name="setup_status_admin_on">Verwijderbeveiliging: aan</string>
+    <string name="setup_status_admin_off">Verwijderbeveiliging: uit</string>
+    <string name="setup_enable_admin">Verwijderbeveiliging aanzetten</string>
+    <string name="setup_uninstall">Deze app verwijderen</string>
+    <string name="admin_explanation">Voorkomt dat deze app zonder de pincode van de ouder wordt verwijderd.</string>
+    <string name="admin_disable_warning">Zonder deze beveiliging kan de app worden verwijderd en is de Play Store niet meer op slot.</string>
+    <string name="protect_title">Beveiligde instellingen</string>
+    <string name="protect_subtitle">Alleen een ouder kan dit wijzigen. Voer de pincode in om deze instellingen %1$d minuten te openen.</string>
+    <string name="uninstall_title">App verwijderen</string>
+    <string name="uninstall_subtitle">Voer de pincode in om deze app te verwijderen.</string>
 </resources>

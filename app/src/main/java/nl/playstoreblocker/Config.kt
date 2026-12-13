@@ -13,4 +13,23 @@ object Config {
 
     /** Maximaal aantal minuten dat de ouder kan invullen. */
     const val MAX_UNLOCK_MINUTES = 180
+
+    /**
+     * Systeemapps waarin je deze app kunt uitzetten, stoppen, laten slapen of verwijderen.
+     * Toont een van deze apps een scherm met de naam van deze app, dan vragen we eerst de pincode.
+     */
+    val PROTECTED_SETTINGS_PACKAGES: Set<String> = setOf(
+        "com.android.settings",                // Instellingen (ook op Samsung), app-info, apparaatbeheer
+        "com.samsung.accessibility",           // Toegankelijkheid op Samsung (One UI)
+        "com.android.settings.intelligence",   // Zoeken in Instellingen
+        "com.google.android.packageinstaller", // Verwijderdialoog
+        "com.android.packageinstaller",
+        "com.samsung.android.lool",            // Apparaatonderhoud: apps in slaap zetten
+        "com.samsung.android.sm.devicesecurity",
+        "com.google.android.apps.wellbeing",   // Digitaal welzijn: app pauzeren
+        "com.samsung.android.forest",          // Digitaal welzijn op Samsung
+    )
+
+    /** Zoveel minuten blijven de beschermde instellingen open na een juiste pincode. */
+    const val SETTINGS_UNLOCK_MINUTES = 5
 }

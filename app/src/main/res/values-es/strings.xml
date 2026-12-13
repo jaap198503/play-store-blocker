@@ -14,7 +14,7 @@
     <string name="block_wrong_pin">Código PIN incorrecto</string>
     <string name="block_locked_out">Demasiados intentos. Espera %1$d segundos.</string>
 
-    <string name="setup_intro">Establece un código PIN y activa después el servicio en Accesibilidad. Luego Play Store seguirá cerrada, salvo que un padre o una madre introduzca el PIN.</string>
+    <string name="setup_intro">Establece un código PIN, activa el servicio en Accesibilidad y activa la protección contra la desinstalación. Luego Play Store seguirá cerrada, salvo que un padre o una madre introduzca el PIN, y solo un padre o una madre podrá desactivar o eliminar esta app.</string>
     <string name="setup_status_pin_set">Código PIN: establecido</string>
     <string name="setup_status_pin_missing">Código PIN: aún no establecido</string>
     <string name="setup_status_service_on">Servicio de bloqueo: activado</string>
@@ -38,4 +38,15 @@
     <string name="main_settings">Ajustes</string>
     <string name="main_no_pin">Establece primero un PIN en Ajustes</string>
     <string name="settings_title">Ajustes</string>
+
+    <string name="setup_status_admin_on">Protección contra la desinstalación: activada</string>
+    <string name="setup_status_admin_off">Protección contra la desinstalación: desactivada</string>
+    <string name="setup_enable_admin">Activar la protección contra la desinstalación</string>
+    <string name="setup_uninstall">Eliminar esta app</string>
+    <string name="admin_explanation">Impide que esta app se elimine sin el PIN del padre o la madre.</string>
+    <string name="admin_disable_warning">Sin esta protección la app se puede eliminar y Play Store ya no está bloqueada.</string>
+    <string name="protect_title">Ajustes protegidos</string>
+    <string name="protect_subtitle">Solo un padre o una madre puede cambiar esto. Introduce el PIN para abrir estos ajustes durante %1$d minutos.</string>
+    <string name="uninstall_title">Eliminar la app</string>
+    <string name="uninstall_subtitle">Introduce el PIN para eliminar esta app.</string>
 </resources>

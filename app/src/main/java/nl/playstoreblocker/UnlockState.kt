@@ -5,18 +5,25 @@ import android.os.SystemClock
 import android.provider.Settings
 
 /**
- * Bewaart wanneer de Play Store voor het laatst is ontgrendeld.
+ * Twee aparte ontgrendelvensters:
+ * - [playStore]: het kind mag de Play Store even gebruiken.
+ * - [settings]: de ouder mag even bij de beschermde instellingen (service uitzetten, app-info,
+ *   apparaatbeheer, verwijderen). Een open Play Store geeft dus géén toegang tot die instellingen.
+ */
+object UnlockState {
+    val playStore = UnlockWindow("unlock_state")
+    val settings = UnlockWindow("settings_unlock_state")
+}
+
+/**
+ * Bewaart wanneer een venster voor het laatst is geopend.
  *
  * Het venster loopt op SystemClock.elapsedRealtime(): die telt ook diepe slaap mee en
  * verandert niet als iemand de klok verzet. elapsedRealtime begint na een herstart weer bij 0,
  * daarom bewaren we ook de boot-teller. Een ontgrendeling van vóór een herstart telt dan niet meer
  * (de blokkade valt dus altijd terug op "dicht").
  */
-object UnlockState {
-    private const val PREFS = "unlock_state"
-    private const val KEY_UNLOCKED_AT = "unlocked_at_elapsed"
-    private const val KEY_BOOT_COUNT = "boot_count"
-    private const val KEY_DURATION_MS = "duration_ms"
+class UnlockWindow(private val prefsName: String) {
 
     fun unlock(context: Context, minutes: Int) {
         val clamped = minutes.coerceIn(1, Config.MAX_UNLOCK_MINUTES)
@@ -27,7 +34,7 @@ object UnlockState {
             .commit()
     }
 
-    /** Resterende milliseconden van het ontgrendelvenster; 0 als de Play Store dicht hoort te zijn. */
+    /** Resterende milliseconden van het venster; 0 als het dicht hoort te zijn. */
     fun remainingMs(context: Context): Long {
         val prefs = prefs(context)
         val unlockedAt = prefs.getLong(KEY_UNLOCKED_AT, -1L)
@@ -43,8 +50,14 @@ object UnlockState {
     fun isUnlocked(context: Context): Boolean = remainingMs(context) > 0L
 
     private fun prefs(context: Context) =
-        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        context.applicationContext.getSharedPreferences(prefsName, Context.MODE_PRIVATE)
 
     private fun bootCount(context: Context): Int =
         Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, -1)
+
+    private companion object {
+        const val KEY_UNLOCKED_AT = "unlocked_at_elapsed"
+        const val KEY_BOOT_COUNT = "boot_count"
+        const val KEY_DURATION_MS = "duration_ms"
+    }
 }

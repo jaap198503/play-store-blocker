@@ -14,7 +14,7 @@
     <string name="block_wrong_pin">Code PIN incorrect</string>
     <string name="block_locked_out">Trop de tentatives. Patiente %1$d secondes.</string>
 
-    <string name="setup_intro">Définis un code PIN, puis active le service dans Accessibilité. Ensuite le Play Store reste fermé, sauf si un parent saisit le code PIN.</string>
+    <string name="setup_intro">Définis un code PIN, active le service dans Accessibilité et active la protection contre la désinstallation. Ensuite le Play Store reste fermé, sauf si un parent saisit le code PIN, et seul un parent peut désactiver ou supprimer cette appli.</string>
     <string name="setup_status_pin_set">Code PIN : défini</string>
     <string name="setup_status_pin_missing">Code PIN : pas encore défini</string>
     <string name="setup_status_service_on">Service de blocage : activé</string>
@@ -38,4 +38,15 @@
     <string name="main_settings">Paramètres</string>
     <string name="main_no_pin">Définis d\'abord un code PIN dans Paramètres</string>
     <string name="settings_title">Paramètres</string>
+
+    <string name="setup_status_admin_on">Protection contre la désinstallation : activée</string>
+    <string name="setup_status_admin_off">Protection contre la désinstallation : désactivée</string>
+    <string name="setup_enable_admin">Activer la protection contre la désinstallation</string>
+    <string name="setup_uninstall">Supprimer cette appli</string>
+    <string name="admin_explanation">Empêche de supprimer cette appli sans le code PIN du parent.</string>
+    <string name="admin_disable_warning">Sans cette protection, l\'appli peut être supprimée et le Play Store n\'est plus verrouillé.</string>
+    <string name="protect_title">Paramètres protégés</string>
+    <string name="protect_subtitle">Seul un parent peut modifier ceci. Saisis le code PIN pour ouvrir ces paramètres pendant %1$d minutes.</string>
+    <string name="uninstall_title">Supprimer l\'appli</string>
+    <string name="uninstall_subtitle">Saisis le code PIN pour supprimer cette appli.</string>
 </resources>

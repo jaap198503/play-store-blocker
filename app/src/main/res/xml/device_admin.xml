@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Geen beleidsregels: de beheerder is er alleen om verwijderen te blokkeren zolang hij actief is. -->
+<device-admin>
+    <uses-policies />
+</device-admin>
